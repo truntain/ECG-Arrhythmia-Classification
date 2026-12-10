@@ -8,7 +8,7 @@
 
 | STT | Họ và tên | MSSV | Thư mục / Sản phẩm chính | Nhiệm vụ chính |
 | :-: | :--- | :---: | :--- | :--- |
-| 1 | **Trương Thế Thành** *(Nhóm trưởng)* | 20235835 | `data/`, `src/preprocessing/`, `src/models/`, `Group27_Baocao.pdf` | Hạ tầng Repo, tải MIT-BIH (`wfdb`), lọc nhiễu Bandpass, cắt nhịp AAMI, Hyperparameter Tuning 4 mô hình, ROC-AUC/PR-AUC và tổng hợp Báo cáo cuối kỳ. |
+| 1 | **Trương Thế Thành** | 20235835 | `data/`, `src/preprocessing/`, `src/models/`, `Group27_Baocao.pdf` | Hạ tầng Repo, tải MIT-BIH (`wfdb`), lọc nhiễu Bandpass, cắt nhịp AAMI, Hyperparameter Tuning 4 mô hình, ROC-AUC/PR-AUC và tổng hợp Báo cáo cuối kỳ. |
 | 2 | **Nguyễn Sỹ Vinh** | 20235875 | `src/features/`, `src/models/ablation_study.py` | Trích xuất 59 đặc trưng (R-R, QRS/T, Wavelet `db4`), giảm chiều `PCA`, cân bằng `Hybrid SMOTE`, chạy Ablation Study (PCA & Imbalance) và Feature Importance. |
 | 3 | **Đào Trọng Công** | 20235665 | `app/main.py`, `README.md` | Xây dựng giao diện trực quan hóa sóng ECG tương tác bằng `Streamlit` + `Plotly`, tích hợp `best_model.joblib` phân loại và phát cảnh báo nhịp bất thường (`V, S`). |
 | 4 | **Nguyễn Phạm Anh Tuấn** | 20235863 | `Group27_Slide.pdf` | Thiết kế trọn bộ Slide bảo vệ đồ án (tối đa 15 slide), xây dựng kịch bản thuyết trình 10 phút và hỗ trợ hoàn thiện tài liệu nhóm. |

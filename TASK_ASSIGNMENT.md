@@ -33,7 +33,7 @@ Các file nền tảng đã được chạy xong và sẵn sàng để tất c�
 | STT | Họ và tên | MSSV | Nhánh Git | Mảng phụ trách chính (Giai đoạn Cuối kỳ) |
 | :-: | :--- | :---: | :---: | :--- |
 | **1** | **Nguyễn Sỹ Vinh** | 20235875 | `Vinh` | Nghiên cứu đối chứng (**Ablation Study**: PCA & Imbalance) + **Feature Importance** |
-| **2** | **Trương Thế Thành** *(Nhóm trưởng)* | 20235835 | `Thanh` | **Hyperparameter Tuning** 4 mô hình (5-Fold CV), **ROC-AUC / PR-AUC** & **Tổng hợp Báo cáo cuối kỳ (`Group27_Baocao.pdf`)** |
+| **2** | **Trương Thế Thành** | 20235835 | `Thanh` | **Hyperparameter Tuning** 4 mô hình (5-Fold CV), **ROC-AUC / PR-AUC** & **Tổng hợp Báo cáo cuối kỳ (`Group27_Baocao.pdf`)** |
 | **3** | **Đào Trọng Công** | 20235665 | `Cong` | Xây dựng hoàn chỉnh **Giao diện Web Streamlit & Cảnh báo bất thường** (`app/main.py`) + Cập nhật `README.md` |
 | **4** | **Nguyễn Phạm Anh Tuấn** | 20235863 | `Tuan` | Thiết kế trọn bộ **Slide bảo vệ (`Group27_Slide.pdf` – tối đa 15 slide / 10 phút)** + Kịch bản thuyết trình |
 
@@ -52,7 +52,7 @@ Các file nền tảng đã được chạy xong và sẵn sàng để tất c�
 
 ---
 
-### 👤 2. Trương Thế Thành (MSSV: 20235835 — Nhóm trưởng) — Nhánh `Thanh`
+### 👤 2. Trương Thế Thành (MSSV: 20235835) — Nhánh `Thanh`
 * **Đầu vào:** `data/processed/train_test_features.npz`, `src/models/train_baseline.py` và kết quả thực nghiệm của các thành viên.
 * **Nhiệm vụ cần hoàn thành:**
   - [ ] Tạo script `src/models/tune_and_evaluate.py` chạy **Hyperparameter Tuning** với `StratifiedKFold (k=5)` (`GridSearchCV` / `RandomizedSearchCV`) tối ưu theo `f1_macro` cho cả 4 mô hình (`k-NN`, `SVM`, `Random Forest`, `XGBoost`).
@@ -103,7 +103,7 @@ Các file nền tảng đã được chạy xong và sẵn sàng để tất c�
 
 ## 5. Quy trình làm việc trên GitHub (Bắt buộc cho cả 4 thành viên)
 
-> ⚠️ **Lưu ý:** Tuyệt đối **không push trực tiếp lên nhánh `main`**. Mọi thành viên làm việc trên nhánh riêng của mình rồi tạo Pull Request để nhóm trưởng review và merge.
+> ⚠️ **Lưu ý:** Tuyệt đối **không push trực tiếp lên nhánh `main`**. Mọi thành viên làm việc trên nhánh riêng của mình rồi tạo Pull Request để review và merge.
 
 ```powershell
 # 1. Cập nhật code mới nhất từ nhánh main
