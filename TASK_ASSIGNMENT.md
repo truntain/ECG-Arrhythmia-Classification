@@ -55,9 +55,9 @@ Các file nền tảng đã được chạy xong và sẵn sàng để tất c�
 ### 👤 2. Trương Thế Thành (MSSV: 20235835) — Nhánh `Thanh`
 * **Đầu vào:** `data/processed/train_test_features.npz`, `src/models/train_baseline.py` và kết quả thực nghiệm của các thành viên.
 * **Nhiệm vụ cần hoàn thành:**
-  - [ ] Tạo script `src/models/tune_and_evaluate.py` chạy **Hyperparameter Tuning** với `StratifiedKFold (k=5)` (`GridSearchCV` / `RandomizedSearchCV`) tối ưu theo `f1_macro` cho cả 4 mô hình (`k-NN`, `SVM`, `Random Forest`, `XGBoost`).
-  - [ ] Xuất bảng so sánh `Baseline vs. Tuned` tại `results/tuning_comparison.csv`, cập nhật mô hình tốt nhất vào `saved_models/best_model.joblib`.
-  - [ ] Vẽ đường cong đánh giá đa lớp **Multi-class ROC-AUC & Precision-Recall Curve (PR-AUC)** lưu tại `results/fig11_roc_pr_curves.png` và Confusion Matrix tối ưu tại `results/fig12_tuned_cm.png`.
+  - [x] Tạo script `src/models/tune_and_evaluate.py` chạy **Hyperparameter Tuning** với `StratifiedKFold (k=5)` (`GridSearchCV` / `RandomizedSearchCV`) tối ưu theo `f1_macro` cho cả 4 mô hình (`k-NN`, `SVM`, `Random Forest`, `XGBoost`).
+  - [x] Xuất bảng so sánh `Baseline vs. Tuned` tại `results/tuning_comparison.csv`, cập nhật mô hình tốt nhất vào `saved_models/best_model.joblib`.
+  - [x] Vẽ đường cong đánh giá đa lớp **Multi-class ROC-AUC & Precision-Recall Curve (PR-AUC)** lưu tại `results/fig11_roc_pr_curves.png` và Confusion Matrix tối ưu tại `results/fig12_tuned_cm.png`.
   - [ ] Review code, merge các nhánh (`Vinh`, `Cong`, `Tuan`) vào `main` và kiểm tra tính đầy đủ của mã nguồn + thư mục `results/` trên GitHub.
   - [ ] Biên soạn và xuất bản **Báo cáo cuối kỳ `Group27_Baocao.pdf`** (từ `Báo cáo final.tex`, chuẩn 20–23 trang, tối đa 25 trang, có link mã nguồn & kết quả thực nghiệm).
 

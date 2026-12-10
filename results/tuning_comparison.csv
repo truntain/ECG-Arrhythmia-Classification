@@ -1,0 +1,5 @@
+Model,Baseline Accuracy (%),Tuned Accuracy (%),Baseline Macro F1 (%),Tuned Macro F1 (%),Delta Macro F1 (%),Weighted F1 (%),Macro Recall (%),CV Best F1 (%),Train Time (s),Inference Time (ms/1k beats),Best Params
+k-NN,98.3,98.43,75.28,76.3,1.02,98.51,89.53,98.76,0.01,109.85,"{""metric"": ""euclidean"", ""n_neighbors"": 3, ""weights"": ""distance""}"
+SVM (RBF),98.88,99.05,81.48,81.03,-0.45,99.06,82.7,98.44,14.34,1248.87,"{""C"": 50.0, ""gamma"": ""scale"", ""kernel"": ""rbf""}"
+Random Forest,98.59,98.61,86.01,80.68,-5.33,98.63,80.86,98.2,57.24,6.99,"{""n_estimators"": 200, ""min_samples_split"": 2, ""min_samples_leaf"": 1, ""max_features"": 0.4, ""max_depth"": 32}"
+XGBoost,98.88,98.92,85.81,85.93,0.12,98.93,94.9,98.9,22.3,11.51,"{""subsample"": 0.8, ""reg_lambda"": 3.0, ""n_estimators"": 550, ""min_child_weight"": 1, ""max_depth"": 6, ""learning_rate"": 0.15, ""colsample_bytree"": 0.8}"
