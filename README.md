@@ -83,6 +83,26 @@ streamlit run app/main.py
 
 ---
 
+### Kiểm tra giao diện MIT-BIH (giai đoạn 1)
+
+Chức năng xem sóng thô và nhãn `.atr` chạy độc lập, không cần huấn luyện mô hình hay tạo dữ liệu processed.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 data/download_mitbih.py --records 100 200
+.\.venv\Scripts\python.exe -m streamlit run app/main.py
+```
+
+Mở `http://localhost:8501` và kiểm tra:
+
+1. Chọn bản ghi `100`, khoảng mặc định `0–15` giây: có 19 nhịp (18 N xanh lá, 1 S cam).
+2. Chọn bản ghi `200`, khoảng `0–15` giây: có 23 nhịp (15 N xanh lá, 8 V đỏ).
+3. Rê chuột lên chấm để xem thời gian, ký hiệu gốc `.atr`, lớp AAMI và chỉ số mẫu; đối chiếu với bảng dưới biểu đồ.
+4. Đổi sang `15–30` giây: trục thời gian vẫn tính từ đầu bản ghi, chấm nằm đúng trên sóng (100: 18 nhịp; 200: 21 nhịp).
+5. Thử zoom bằng cuộn chuột/kéo vùng, pan bằng thanh công cụ Plotly, bật/tắt lớp bằng chú giải và nhấp đúp để đặt lại zoom.
+6. Chọn `0–0.1` giây để kiểm tra khoảng không có nhịp; đặt hai đầu khoảng bằng nhau để thấy thông báo kiểm tra đầu vào.
+
+App chỉ liệt kê bản ghi có đủ `.hea`, `.dat`, `.atr` trong `data/raw/`; nếu trống sẽ hiển thị lệnh tải mẫu. Kênh MLII được ưu tiên, nếu không có thì dùng kênh đầu tiên. Nhãn dùng ánh xạ AAMI có sẵn trong repo, bỏ qua ký hiệu phi nhịp. Các chấm hiện là nhãn tham chiếu từ `.atr`; dự đoán AI, độ tự tin và chế độ CSV sẽ được tích hợp ở bước sau.
+
 ## 4. Quy ước giao tiếp dữ liệu giữa các module (Data Contract)
 
 Để các thành viên có thể code song song mà không cần chờ đợi nhau, định dạng file bàn giao được thống nhất như sau:
