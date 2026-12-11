@@ -79,6 +79,7 @@ ECG-Arrhythmia-Classification/
 │   │   └── run_features.py                  # Pipeline chạy trọn gói Module 2 -> train_test_features.npz
 │   └── models/
 │       ├── train_baseline.py                # Huấn luyện & đánh giá 4 mô hình Baseline -> fig7..fig8
+│       ├── ablation_study.py                # Nghiên cứu đối chứng PCA, Imbalance & Feature Importance -> fig9..fig10
 │       └── tune_and_evaluate.py             # 5-Fold CV Tuning, ROC-AUC/PR-AUC -> fig11..fig12, best_model.joblib
 ├── overview.md                              # Tài liệu kỹ thuật chi tiết & sơ đồ kiến trúc Mermaid
 ├── TASK_ASSIGNMENT.md                       # Checklist phân công chi tiết cho 4 thành viên
@@ -131,12 +132,19 @@ cd ECG-Arrhythmia-Classification
 
   # 4. Chạy 5-Fold Stratified CV Hyperparameter Tuning & vẽ ROC-AUC / PR-AUC
   python src/models/tune_and_evaluate.py
+
+  # 5. Chạy Nghiên cứu đối chứng (PCA vs. No-PCA, Imbalance) & Feature Importance
+  python src/models/ablation_study.py
   ```
 
 ### Bước 3: Khởi chạy giao diện trực quan hóa & cảnh báo Streamlit
 ```bash
+# Tải nhanh 2 bản ghi mẫu (nếu chưa có data/raw/)
+python data/download_mitbih.py --records 100 200
 streamlit run app/main.py
 ```
+
+Mở `http://localhost:8501` để kiểm tra giao diện xem sóng ECG tương tác (Plotly zoom/pan, chọn bản ghi `100` hoặc `200`, thay đổi cửa sổ thời gian và đối chiếu bảng nhãn `.atr`).
 
 ---
 
