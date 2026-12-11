@@ -44,10 +44,10 @@ Các file nền tảng đã được chạy xong và sẵn sàng để tất c�
 ### 👤 1. Nguyễn Sỹ Vinh (MSSV: 20235875) — Nhánh `Vinh`
 * **Đầu vào:** `data/processed/train_test_features.npz` (dùng trực tiếp các mảng `X_train_scaled_no_pca`, `X_train_pca_unbalanced`, `X_train`, `X_test`, `feature_names`).
 * **Nhiệm vụ cần hoàn thành:**
-  - [ ] Tạo script `src/models/ablation_study.py`.
-  - [ ] **Thí nghiệm 1 (PCA vs. No-PCA):** Chạy 4 mô hình (`k-NN`, `SVM`, `Random Forest`, `XGBoost`) trên tập 59 đặc trưng gốc (`No-PCA`) so sánh với tập 26 chiều (`PCA`) về `Accuracy`, `Macro F1` và `Train/Inference Time`. Xuất bảng `results/ablation_pca.csv`.
+  - [x] Tạo script `src/models/ablation_study.py`.
+  - [x] **Thí nghiệm 1 (PCA vs. No-PCA):** Chạy 4 mô hình (`k-NN`, `SVM`, `Random Forest`, `XGBoost`) trên tập 59 đặc trưng gốc (`No-PCA`) so sánh với tập 26 chiều (`PCA`) về `Accuracy`, `Macro F1` và `Train/Inference Time`. Xuất bảng `results/ablation_pca.csv`.
   - [ ] **Thí nghiệm 2 (So sánh kỹ thuật xử lý mất cân bằng):** Chạy mô hình mạnh nhất (XGBoost / Random Forest) trên 4 kịch bản: *(1) Không cân bằng*, *(2) `class_weight='balanced'`*, *(3) SMOTE thuần*, *(4) Hybrid SMOTE + RandomUnderSampler*. Xuất bảng `results/ablation_imbalance.csv` và vẽ biểu đồ `results/fig9_ablation_comparison.png`.
-  - [ ] **Thí nghiệm 3 (Feature Importance):** Huấn luyện Random Forest / XGBoost trên 59 đặc trưng gốc (`feature_names`), vẽ biểu đồ **Top 15 đặc trưng quan trọng nhất** lưu tại `results/fig10_feature_importance.png`.
+  - [x] **Thí nghiệm 3 (Feature Importance):** Huấn luyện Random Forest / XGBoost trên 59 đặc trưng gốc (`feature_names`), vẽ biểu đồ **Top 15 đặc trưng quan trọng nhất** lưu tại `results/fig10_feature_importance.png`.
   - [ ] Viết file ghi chú nhận xét ngắn (~1 trang) giải thích ý nghĩa của 3 bảng/biểu đồ trên và gửi lên nhóm chung để đưa vào Báo cáo & Slide.
 
 ---

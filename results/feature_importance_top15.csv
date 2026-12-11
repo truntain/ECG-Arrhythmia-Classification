@@ -1,0 +1,16 @@
+﻿Rank,Feature,Group,XGBoost Importance,Random Forest Importance
+1,dwt_cA4_std,Wavelet (DWT db4),0.17923729,0.038952417861825225
+2,dwt_cA4_log_energy,Wavelet (DWT db4),0.073483676,0.04351563205674852
+3,rr_ratio_post_pre,R-R Interval (Nhịp),0.057141885,0.06754298941484176
+4,rr_post_sec,R-R Interval (Nhịp),0.055803236,0.027544650380004598
+5,rr_ratio_pre_local,R-R Interval (Nhịp),0.05167494,0.10384045947751659
+6,morph_kurtosis,Hình thái sóng (QRS/T),0.049706213,0.03054398214532249
+7,morph_qrs_area,Hình thái sóng (QRS/T),0.036630005,0.023727149133858195
+8,morph_r_amp,Hình thái sóng (QRS/T),0.033649225,0.019861819388973113
+9,rr_pre_sec,R-R Interval (Nhịp),0.030962178,0.06714960812937033
+10,dwt_cD3_log_energy,Wavelet (DWT db4),0.027598908,0.015279035027470675
+11,morph_qrs_width_sec,Hình thái sóng (QRS/T),0.02638154,0.036847980251231156
+12,rr_local10_sec,R-R Interval (Nhịp),0.02102354,0.023643125297678154
+13,morph_beat_energy,Hình thái sóng (QRS/T),0.018457578,0.03209715312760685
+14,dwt_cD2_entropy,Wavelet (DWT db4),0.017995976,0.005112348092015313
+15,dwt_cD4_log_energy,Wavelet (DWT db4),0.01763503,0.008386367580356172
