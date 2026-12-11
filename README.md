@@ -43,14 +43,15 @@ Chi tiết toàn bộ bảng số liệu xem tại [results/model_comparison.csv
 
 ---
 
-## 3. Danh sách thành viên & Phân công công việc (4 thành viên)
+## 3. Danh sách thành viên & Phân công công việc (5 thành viên)
 
 | STT | Họ và tên | MSSV | Nhánh Git | Thư mục / Sản phẩm chính | Nhiệm vụ chính |
 | :-: | :--- | :---: | :---: | :--- | :--- |
-| 1 | **Trương Thế Thành** | 20235835 | `Thanh` | `data/`, `src/preprocessing/`, `src/models/tune_and_evaluate.py`, `Group27_Baocao.pdf` | Hạ tầng Repo, tải MIT-BIH (`wfdb`), EDA, lọc nhiễu Bandpass, cắt nhịp AAMI, Hyperparameter Tuning 4 mô hình (5-Fold CV), ROC-AUC/PR-AUC và tổng hợp Báo cáo cuối kỳ. |
+| 1 | **Trương Thế Thành** | 20235835 | `Thanh` | `data/`, `src/preprocessing/`, `Group27_Baocao.pdf` | Hạ tầng Repo, tải MIT-BIH (`wfdb`), EDA, lọc nhiễu Bandpass Butterworth (`filtfilt`), cắt nhịp AAMI 250 mẫu và tổng hợp Báo cáo cuối kỳ. |
 | 2 | **Nguyễn Sỹ Vinh** | 20235875 | `Vinh` | `src/features/`, `src/models/ablation_study.py` | Trích xuất 59 đặc trưng (R-R, QRS/T, Wavelet `db4`), giảm chiều `PCA`, cân bằng `Hybrid SMOTE`, chạy Ablation Study (PCA & Imbalance) và Feature Importance. |
-| 3 | **Đào Trọng Công** | 20235665 | `Cong` | `app/main.py` | Xây dựng giao diện trực quan hóa sóng ECG tương tác bằng `Streamlit` + `Plotly`, tích hợp `best_model.joblib` phân loại và phát cảnh báo nhịp bất thường (`V, S`). |
-| 4 | **Nguyễn Phạm Anh Tuấn** | 20235863 | `Tuan` | `Group27_Slide.pdf` | Thiết kế trọn bộ Slide bảo vệ đồ án (tối đa 15 slide), xây dựng kịch bản thuyết trình 10 phút và hỗ trợ hoàn thiện tài liệu nhóm. |
+| 3 | **Nguyễn Phạm Anh Tuấn** | 20235863 | `Tuan` | `src/models/` (`k-NN`, `SVM`), `Group27_Slide.pdf` | Huấn luyện & tinh chỉnh siêu tham số 5-Fold CV cho `k-NN` và `SVM (RBF)`, thiết kế trọn bộ Slide bảo vệ (tối đa 15 slide) và kịch bản thuyết trình 10 phút. |
+| 4 | **Lê Minh Trọng** | 20239675 | `Trong` | `src/models/` (`RF`, `XGBoost`), `saved_models/best_model.joblib` | Huấn luyện & tinh chỉnh siêu tham số 5-Fold CV cho `Random Forest` và `XGBoost`, đánh giá đa lớp (`ROC-AUC`, `PR-AUC`, `Confusion Matrix`) và hỗ trợ viết Báo cáo cuối kỳ. |
+| 5 | **Đào Trọng Công** | 20235665 | `Cong` | `app/main.py`, `README.md` | Xây dựng giao diện trực quan hóa sóng ECG tương tác bằng `Streamlit` + `Plotly`, tích hợp `best_model.joblib` phân loại & cảnh báo nhịp bất thường (`V, S`) và hoàn thiện `README.md`. |
 
 ---
 
@@ -82,7 +83,7 @@ ECG-Arrhythmia-Classification/
 │       ├── ablation_study.py                # Nghiên cứu đối chứng PCA, Imbalance & Feature Importance -> fig9..fig10
 │       └── tune_and_evaluate.py             # 5-Fold CV Tuning, ROC-AUC/PR-AUC -> fig11..fig12, best_model.joblib
 ├── overview.md                              # Tài liệu kỹ thuật chi tiết & sơ đồ kiến trúc Mermaid
-├── TASK_ASSIGNMENT.md                       # Checklist phân công chi tiết cho 4 thành viên
+├── TASK_ASSIGNMENT.md                       # Checklist phân công chi tiết cho 5 thành viên
 ├── requirements.txt                         # Danh sách thư viện Python chuẩn
 ├── .gitignore                               # Bỏ qua file dữ liệu nặng (.dat, .npz, .joblib) & môi trường ảo
 └── README.md                                # Tài liệu trang chủ & hướng dẫn tái lập thực nghiệm

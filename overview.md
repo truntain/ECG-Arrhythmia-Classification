@@ -4,7 +4,7 @@
 
 * **Môn học:** Nhập môn Học máy
 * **Tên đề tài:** Phân tích tín hiệu điện tâm đồ (ECG) và xây dựng mô hình học máy tự động phân loại các dạng rối loạn nhịp tim
-* **Nhóm thực hiện:** Group 27 (4 thành viên)
+* **Nhóm thực hiện:** Group 27 (5 thành viên)
 * **Liên kết mã nguồn (GitHub Repository):** [https://github.com/truntain/ECG-Arrhythmia-Classification](https://github.com/truntain/ECG-Arrhythmia-Classification)
 * **Dữ liệu đã xử lý & Mô hình (GitHub Release `v1.0-data`):** [https://github.com/truntain/ECG-Arrhythmia-Classification/releases](https://github.com/truntain/ECG-Arrhythmia-Classification/releases)
 
@@ -12,10 +12,11 @@
 
 | STT | Họ và tên | MSSV | Mảng phụ trách chính | Trạng thái hiện tại |
 | :-: | :--- | :---: | :--- | :--- |
-| 1 | **Trương Thế Thành** | 20235835 | Hạ tầng GitHub, Tiền xử lý (Module 1), Hyperparameter Tuning (5-Fold CV), ROC-AUC/PR-AUC & Báo cáo cuối kỳ (`Group27_Baocao.pdf`) | **Đã xong Code & Thực nghiệm Tuning** (Đang tổng hợp Báo cáo cuối kỳ) |
-| 2 | **Nguyễn Sỹ Vinh** | 20235875 | Trích xuất 59 đặc trưng, PCA, Hybrid SMOTE (Module 2) & Nghiên cứu đối chứng (Ablation Study, Feature Importance) | **Đã xong Module 2** (Đang chạy `ablation_study.py`) |
-| 3 | **Đào Trọng Công** | 20235665 | Giao diện Web Streamlit trực quan hóa sóng ECG, Cảnh báo bất thường (`app/main.py`) & Cập nhật `README.md` | Đang tích hợp `feature_pipeline.joblib` & `best_model.joblib` |
-| 4 | **Nguyễn Phạm Anh Tuấn** | 20235863 | Thiết kế trọn bộ Slide bảo vệ (`Group27_Slide.pdf` – tối đa 15 slide) & Kịch bản thuyết trình 10 phút | Đang thiết kế bộ 15 slide |
+| 1 | **Trương Thế Thành** | 20235835 | Hạ tầng GitHub, Tiền xử lý tín hiệu & Phân đoạn nhịp (Module 1) & Tổng hợp Báo cáo cuối kỳ (`Group27_Baocao.pdf`) | **Đã hoàn thành Module 1** (Đang hoàn thiện Báo cáo cuối kỳ) |
+| 2 | **Nguyễn Sỹ Vinh** | 20235875 | Trích xuất 59 đặc trưng, PCA, Hybrid SMOTE (Module 2) & Nghiên cứu đối chứng (`Ablation Study`, `Feature Importance`) | **Đã hoàn thành 100%** (Module 2 & Ablation Study) |
+| 3 | **Nguyễn Phạm Anh Tuấn** | 20235863 | Huấn luyện & Tinh chỉnh `k-NN`, `SVM (RBF)` (Module 3), Thiết kế trọn bộ Slide (`Group27_Slide.pdf` – tối đa 15 slide) & Kịch bản 10 phút | **Đã xong Code Tuning** (Đang thiết kế bộ 15 slide) |
+| 4 | **Lê Minh Trọng** | 20239675 | Huấn luyện & Tinh chỉnh `Random Forest`, `XGBoost` (Module 4), Đánh giá tổng hợp (`ROC-AUC`, `PR-AUC`, `Confusion Matrix`) & Hỗ trợ Báo cáo | **Đã hoàn thành 100%** (Tuning, ROC/PR & `best_model.joblib`) |
+| 5 | **Đào Trọng Công** | 20235665 | Giao diện Web Streamlit trực quan hóa sóng ECG, Cảnh báo bất thường (`app/main.py`) & Cập nhật `README.md` | **Đã xong Giai đoạn 1** (Đang tích hợp AI dự đoán & cảnh báo) |
 
 ---
 
@@ -145,7 +146,7 @@ flowchart LR
 ### 4.3. Module 3 & 4 – Huấn luyện Baseline, Hyperparameter Tuning & Ablation Study (`src/models/`)
 * **[src/models/train_baseline.py](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/src/models/train_baseline.py) (ĐÃ HOÀN THÀNH):** Huấn luyện cấu hình cơ bản 4 mô hình (`k-NN`, `SVM RBF`, `Random Forest`, `XGBoost`), xuất `model_comparison.csv`, `per_class_f1.csv`, `fig7` và `fig8`.
 * **[src/models/tune_and_evaluate.py](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/src/models/tune_and_evaluate.py) (ĐÃ HOÀN THÀNH):** Chạy `Stratified 5-Fold CV` (`GridSearchCV` cho k-NN, SVM; `RandomizedSearchCV` cho Random Forest, XGBoost) tối ưu theo `f1_macro`, tái huấn luyện trên toàn bộ `63,000` mẫu Train, đánh giá trên `20,139` mẫu Test, xuất `tuning_comparison.csv`, `tuned_per_class_f1.csv`, đường cong Multi-class `ROC-AUC / PR-AUC` (`fig11`), Confusion Matrix tối ưu (`fig12`) và cập nhật `saved_models/best_model.joblib` (XGBoost Tuned).
-* **`src/models/ablation_study.py` (Nguyễn Sỹ Vinh đang hoàn thiện):** Chạy đối chứng `PCA vs. No-PCA` (`ablation_pca.csv`), 4 phương pháp xử lý mất cân bằng (`ablation_imbalance.csv`, `fig9`) và Top 15 `Feature Importance` (`fig10`).
+* **[src/models/ablation_study.py](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/src/models/ablation_study.py) (ĐÃ HOÀN THÀNH):** Chạy đối chứng `PCA vs. No-PCA` (`ablation_pca.csv`), 4 phương pháp xử lý mất cân bằng (`ablation_imbalance.csv`, `fig9_ablation_comparison.png`) và Top 15 `Feature Importance` (`feature_importance_top15.csv`, `fig10_feature_importance.png`).
 
 ### 4.4. Module 5 – Giao diện Trực quan hóa & Cảnh báo (`app/main.py` — Đào Trọng Công đang hoàn thiện)
 * Tích hợp `denoising.py`, `extraction.py`, `feature_pipeline.joblib` và `best_model.joblib` lên Web App **Streamlit + Plotly**: hỗ trợ chọn bản ghi MIT-BIH hoặc upload `.csv`, vẽ sóng tương tác, đánh dấu đỉnh R theo màu, tính BPM và bật **Hộp Cảnh báo Đỏ** khi phát hiện nhịp `V` hoặc `S` vượt ngưỡng.
@@ -162,9 +163,10 @@ flowchart LR
 5. [fig5_pca_explained_variance.png](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/fig5_pca_explained_variance.png) — Phương sai tích lũy PCA (`59 -> 26` chiều, giữ `98.06%`).
 6. [fig6_smote_class_balance.png](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/fig6_smote_class_balance.png) — Phân bố tập Train Trước (`80,555`) và Sau Hybrid SMOTE (`63,000`).
 7. [fig7_confusion_matrices_4models.png](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/fig7_confusion_matrices_4models.png) & [fig8_model_comparison_metrics.png](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/fig8_model_comparison_metrics.png) — Kết quả Baseline 4 mô hình (`model_comparison.csv`, `per_class_f1.csv`).
-8. [fig11_roc_pr_curves.png](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/fig11_roc_pr_curves.png) — Đường cong Multi-class ROC-AUC (`0.9986`) & Precision-Recall PR-AUC (`0.9173`) của XGBoost (Tuned).
-9. [fig12_tuned_cm.png](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/fig12_tuned_cm.png) — Ma trận nhầm lẫn ($5 \times 5$) của 4 mô hình sau Hyperparameter Tuning (`tuning_comparison.csv`, `tuned_per_class_f1.csv`).
-10. *Đang bổ sung bởi Vinh & Công:* `fig9_ablation_comparison.png`, `fig10_feature_importance.png`, `ui_normal_demo.png`, `ui_alert_demo.png`.
+8. [fig9_ablation_comparison.png](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/fig9_ablation_comparison.png) & [fig10_feature_importance.png](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/fig10_feature_importance.png) — Kết quả Nghiên cứu đối chứng PCA/Imbalance (`ablation_pca.csv`, `ablation_imbalance.csv`) và Top 15 Feature Importance (`feature_importance_top15.csv`).
+9. [fig11_roc_pr_curves.png](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/fig11_roc_pr_curves.png) — Đường cong Multi-class ROC-AUC (`0.9986`) & Precision-Recall PR-AUC (`0.9173`) của XGBoost (Tuned).
+10. [fig12_tuned_cm.png](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/fig12_tuned_cm.png) — Ma trận nhầm lẫn ($5 \times 5$) của 4 mô hình sau Hyperparameter Tuning (`tuning_comparison.csv`, `tuned_per_class_f1.csv`).
+11. *Đang bổ sung bởi Công (Giai đoạn 2 UI):* `ui_normal_demo.png`, `ui_alert_demo.png`.
 
 ### 5.2. Bảng so sánh Baseline vs. Tuned (5-Fold Stratified CV) trên Tập Test (20.139 nhịp)
 *(Trích từ [results/tuning_comparison.csv](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/results/tuning_comparison.csv))*
@@ -197,7 +199,7 @@ flowchart LR
 Chi tiết phân công xem tại [TASK_ASSIGNMENT.md](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/TASK_ASSIGNMENT.md). Hai tài liệu nộp cuối kỳ gồm:
 
 1. **Báo cáo cuối kỳ `Group27_Baocao.pdf` (từ [Báo cáo final.tex](file:///d:/20261/Nhập%20môn%20học%20máy/ECG-Arrhythmia-Classification/Báo%20cáo%20final.tex), mục tiêu 20–23 trang, tối đa 25 trang):**
-   * Trang bìa (4 thành viên), Mục lục, Hộp liên kết GitHub Mã nguồn & Kết quả thực nghiệm.
+   * Trang bìa (5 thành viên), Mục lục, Phân công công việc, Hộp liên kết GitHub Mã nguồn & Kết quả thực nghiệm.
    * **Chương 1:** Tổng quan bài toán, cơ sở y sinh sóng P-QRS-T & chuẩn AAMI EC57.
    * **Chương 2:** Bộ dữ liệu MIT-BIH & Tiền xử lý tín hiệu (Butterworth `filtfilt`, cắt nhịp 250 mẫu, `fig1`–`fig4`).
    * **Chương 3:** Trích xuất 59 đặc trưng (R-R, QRS/T, Wavelet `db4`), PCA 26 chiều & Hybrid SMOTE (`fig5`–`fig6`).
