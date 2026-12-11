@@ -1,120 +1,93 @@
-# BẢNG PHÂN CÔNG NHIỆM VỤ GIAI ĐOẠN CUỐI KỲ (TASK ASSIGNMENT)
+# BẢNG PHÂN CÔNG NHIỆM VỤ DỰ ÁN (TASK ASSIGNMENT)
 
 **Đề tài:** Phân tích tín hiệu điện tâm đồ (ECG) và xây dựng mô hình học máy tự động phân loại các dạng rối loạn nhịp tim  
-**Nhóm thực hiện:** Group 27 (4 thành viên chính thức)  
+**Nhóm thực hiện:** Group 27 (5 thành viên)  
 **Repository:** https://github.com/truntain/ECG-Arrhythmia-Classification
 
 ---
 
 ## 1. Yêu cầu đầu ra bắt buộc của môn học (Final Deliverables)
 
-1. **Báo cáo cuối kỳ:** `Group27_Baocao.pdf` — định dạng PDF, **tối đa 25 trang** (mục tiêu chuẩn: 20–23 trang).
+1. **Báo cáo cuối kỳ:** `Group27_Baocao.pdf` — định dạng PDF, **tối đa 25 trang** (mục tiêu chuẩn: 21–24 trang).
 2. **Slide thuyết trình:** `Group27_Slide.pdf` — định dạng PDF, **tối đa 15 slide**, trình bày gọn trong **10 phút**.
-3. **Báo cáo bắt buộc phải chứa liên kết đến mã nguồn và kết quả thực nghiệm** (thư mục `results/` đầy đủ bảng `.csv` và biểu đồ thực nghiệm trên GitHub).
+3. **Báo cáo bắt buộc phải chứa liên kết đến mã nguồn và kết quả thực nghiệm** (thư mục `results/` đầy đủ bảng `.csv` và 12 biểu đồ thực nghiệm trên GitHub).
 4. **Sản phẩm hoàn chỉnh:** Pipeline thực nghiệm đầy đủ (Tiền xử lý $\rightarrow$ Đặc trưng/PCA/SMOTE $\rightarrow$ Tuning 4 mô hình & Ablation Study) + **Giao diện Web Streamlit trực quan hóa sóng ECG & cảnh báo bất thường**.
 
 ---
 
-## 2. Hiện trạng dự án đã có sẵn (Nền tảng để cả 4 người làm song song)
+## 2. Hiện trạng dự án nền tảng
 
-Các file nền tảng đã được chạy xong và sẵn sàng để tất cả thành viên sử dụng ngay mà không phải chờ đợi nhau:
-* **Dữ liệu đã xử lý (trên Google Drive nhóm / `data/processed/`):**
+Các file nền tảng đã được đóng gói trên GitHub Release (`v1.0-data`) để cả 5 thành viên tái lập kết quả đồng bộ:
+* **Dữ liệu đã xử lý (`data/processed/`):**
   * `processed_beats.npz` (`100,694 x 250`): Tín hiệu 44 bản ghi chuẩn AAMI đã lọc nhiễu Bandpass `0.5–45 Hz` và cắt nhịp quanh đỉnh R.
-  * `train_test_features.npz`: Đã tách Stratified 80/20 gồm `X_train` (`63,000 x 26` đã PCA + Hybrid SMOTE), `X_test` (`20,139 x 26`), đồng thời có sẵn `X_train_pca_unbalanced`, `y_train_unbalanced`, `X_train_scaled_no_pca`, `X_test_scaled_no_pca` và `feature_names` (59 đặc trưng gốc).
-* **Mô hình Baseline & Pipeline đã lưu (`saved_models/`):**
+  * `train_test_features.npz`: Đã tách Stratified 80/20 gồm `X_train` (`63,000 x 26` đã PCA + Hybrid SMOTE), `X_test` (`20,139 x 26`), cùng các mảng chưa PCA và chưa SMOTE cho Ablation Study.
+* **Mô hình & Pipeline đã lưu (`saved_models/`):**
   * `feature_pipeline.joblib` (chứa `scaler`, `pca`, `feature_names`).
-  * `best_model.joblib` (và 4 mô hình Baseline riêng lẻ: `knn_model.joblib`, `svm_rbf_model.joblib`, `random_forest_model.joblib`, `xgboost_model.joblib`).
-* **Tài liệu & Kết quả nền trên GitHub:** `overview.md`, `Báo cáo lần 1.tex`, và 8 biểu đồ `results/fig1..fig8.png` + `model_comparison.csv`, `per_class_f1.csv`.
+  * `best_model.joblib` (**XGBoost Tuned**: Accuracy `98.92%`, Macro F1 `85.93%`, Macro ROC-AUC `0.9986`).
+* **Kết quả thực nghiệm (`results/`):** 12 biểu đồ 300 DPI (`fig1..fig12`) cùng toàn bộ bảng `.csv` (`aami_class_distribution.csv`, `model_comparison.csv`, `per_class_f1.csv`, `tuning_comparison.csv`, `tuned_per_class_f1.csv`, `ablation_pca.csv`, `ablation_imbalance.csv`, `feature_importance_top15.csv`).
 
 ---
 
-## 3. Tổng quan phân công 4 thành viên
+## 3. Tổng quan phân công 5 thành viên (Chia đều 20% / thành viên)
 
-| STT | Họ và tên | MSSV | Nhánh Git | Mảng phụ trách chính (Giai đoạn Cuối kỳ) |
-| :-: | :--- | :---: | :---: | :--- |
-| **1** | **Nguyễn Sỹ Vinh** | 20235875 | `Vinh` | Nghiên cứu đối chứng (**Ablation Study**: PCA & Imbalance) + **Feature Importance** |
-| **2** | **Trương Thế Thành** | 20235835 | `Thanh` | **Hyperparameter Tuning** 4 mô hình (5-Fold CV), **ROC-AUC / PR-AUC** & **Tổng hợp Báo cáo cuối kỳ (`Group27_Baocao.pdf`)** |
-| **3** | **Đào Trọng Công** | 20235665 | `Cong` | Xây dựng hoàn chỉnh **Giao diện Web Streamlit & Cảnh báo bất thường** (`app/main.py`) + Cập nhật `README.md` |
-| **4** | **Nguyễn Phạm Anh Tuấn** | 20235863 | `Tuan` | Thiết kế trọn bộ **Slide bảo vệ (`Group27_Slide.pdf` – tối đa 15 slide / 10 phút)** + Kịch bản thuyết trình |
+| STT | Họ và tên | MSSV | Nhánh Git | Mảng phụ trách chính | Tỷ lệ đóng góp |
+| :-: | :--- | :---: | :---: | :--- | :---: |
+| **1** | **Trương Thế Thành** | 20235835 | `Thanh` | Hạ tầng GitHub, Tiền xử lý tín hiệu & Phân đoạn nhịp (Module 1) + Tổng hợp **Báo cáo cuối kỳ (`Group27_Baocao.pdf`)** | 20% |
+| **2** | **Nguyễn Sỹ Vinh** | 20235875 | `Vinh` | Trích xuất 59 đặc trưng, PCA, Hybrid SMOTE (Module 2) + **Ablation Study** (PCA & Imbalance) & **Feature Importance** | 20% |
+| **3** | **Nguyễn Phạm Anh Tuấn** | 20235863 | `Tuan` | Huấn luyện & Tinh chỉnh 5-Fold CV cho **k-NN & SVM (RBF)** (Module 3) + Thiết kế trọn bộ **Slide bảo vệ (`Group27_Slide.pdf`)** | 20% |
+| **4** | **Lê Minh Trọng** | 20239675 | `Trong` | Huấn luyện & Tinh chỉnh 5-Fold CV cho **Random Forest & XGBoost** (Module 4), Đánh giá **ROC-AUC / PR-AUC** & Hỗ trợ Báo cáo | 20% |
+| **5** | **Đào Trọng Công** | 20235665 | `Cong` | Xây dựng hoàn chỉnh **Giao diện Web Streamlit & Cảnh báo bất thường** (`app/main.py`) + Hoàn thiện `README.md` | 20% |
 
 ---
 
 ## 4. Checklist nhiệm vụ chi tiết cho từng thành viên
 
-### 👤 1. Nguyễn Sỹ Vinh (MSSV: 20235875) — Nhánh `Vinh`
-* **Đầu vào:** `data/processed/train_test_features.npz` (dùng trực tiếp các mảng `X_train_scaled_no_pca`, `X_train_pca_unbalanced`, `X_train`, `X_test`, `feature_names`).
-* **Nhiệm vụ cần hoàn thành:**
-  - [x] Tạo script `src/models/ablation_study.py`.
-  - [x] **Thí nghiệm 1 (PCA vs. No-PCA):** Chạy 4 mô hình (`k-NN`, `SVM`, `Random Forest`, `XGBoost`) trên tập 59 đặc trưng gốc (`No-PCA`) so sánh với tập 26 chiều (`PCA`) về `Accuracy`, `Macro F1` và `Train/Inference Time`. Xuất bảng `results/ablation_pca.csv`.
-  - [ ] **Thí nghiệm 2 (So sánh kỹ thuật xử lý mất cân bằng):** Chạy mô hình mạnh nhất (XGBoost / Random Forest) trên 4 kịch bản: *(1) Không cân bằng*, *(2) `class_weight='balanced'`*, *(3) SMOTE thuần*, *(4) Hybrid SMOTE + RandomUnderSampler*. Xuất bảng `results/ablation_imbalance.csv` và vẽ biểu đồ `results/fig9_ablation_comparison.png`.
-  - [x] **Thí nghiệm 3 (Feature Importance):** Huấn luyện Random Forest / XGBoost trên 59 đặc trưng gốc (`feature_names`), vẽ biểu đồ **Top 15 đặc trưng quan trọng nhất** lưu tại `results/fig10_feature_importance.png`.
-  - [ ] Viết file ghi chú nhận xét ngắn (~1 trang) giải thích ý nghĩa của 3 bảng/biểu đồ trên và gửi lên nhóm chung để đưa vào Báo cáo & Slide.
+### 1. Trương Thế Thành (MSSV: 20235835) — Nhánh `Thanh`
+* **Nhiệm vụ:**
+  - [x] Khởi tạo hạ tầng Repository, `src/config.py`, `requirements.txt`, `.gitignore` và bộ dữ liệu Release `v1.0-data`.
+  - [x] Xây dựng pipeline tải dữ liệu MIT-BIH (`data/download_mitbih.py`), EDA chọn kênh `MLII`, khử nhiễu Bandpass Butterworth bậc 4 (`0.5–45 Hz`, `filtfilt`), cắt nhịp `[-90, +160]` (`src/preprocessing/`) xuất `processed_beats.npz` và `fig1..fig4`.
+  - [x] Review, merge nhánh các thành viên vào `main` và biên soạn Báo cáo cuối kỳ `Báo cáo final.tex` $\rightarrow$ `Group27_Baocao.pdf` ($\le 25$ trang).
+
+### 2. Nguyễn Sỹ Vinh (MSSV: 20235875) — Nhánh `Vinh`
+* **Nhiệm vụ:**
+  - [x] Xây dựng pipeline trích xuất 59 đặc trưng đa miền (5 R-R + 12 Hình thái QRS/T + 42 Wavelet `db4`), chia 80/20 chống Data Leakage, `StandardScaler` + `PCA` (`59 -> 26` chiều, `98.06%`) và `Hybrid SMOTE` (`63,000` mẫu Train) xuất `train_test_features.npz`, `feature_pipeline.joblib`, `fig5..fig6`.
+  - [x] Triển khai `src/models/ablation_study.py`: Thí nghiệm đối chứng `PCA vs. No-PCA` (`ablation_pca.csv`), 4 phương pháp xử lý mất cân bằng (`ablation_imbalance.csv`, `fig9_ablation_comparison.png`), và Top 15 `Feature Importance` (`feature_importance_top15.csv`, `fig10_feature_importance.png`).
+  - [x] Viết báo cáo phân tích ngắn (`results/ablation_notes.md`) phục vụ Chương 5 Báo cáo cuối kỳ.
+
+### 3. Nguyễn Phạm Anh Tuấn (MSSV: 20235863) — Nhánh `Tuan`
+* **Nhiệm vụ:**
+  - [x] Tham gia huấn luyện Baseline và tinh chỉnh siêu tham số 5-Fold Stratified CV (`GridSearchCV`) tối ưu `f1_macro` cho 2 mô hình **k-NN** và **SVM (RBF)** (`src/models/train_baseline.py`, `src/models/tune_and_evaluate.py`).
+  - [ ] Thiết kế trọn bộ Slide bảo vệ **`Group27_Slide.pdf`** (định dạng PDF, **tối đa 15 slide**, trình bày gọn trong **10 phút**, ưu tiên sơ đồ, bảng số liệu và biểu đồ từ `results/`).
+  - [ ] Soạn kịch bản phân bổ thời gian thuyết trình 10 phút (~40 giây/slide) cho 5 thành viên.
+
+### 4. Lê Minh Trọng (MSSV: 20239675) — Nhánh `Trong`
+* **Nhiệm vụ:**
+  - [x] Tham gia huấn luyện Baseline và tinh chỉnh siêu tham số 5-Fold Stratified CV (`RandomizedSearchCV`) tối ưu `f1_macro` cho 2 mô hình cây **Random Forest** và **XGBoost** (`src/models/train_baseline.py`, `src/models/tune_and_evaluate.py`).
+  - [x] Tổng hợp bảng so sánh 4 mô hình (`model_comparison.csv`, `tuning_comparison.csv`, `tuned_per_class_f1.csv`), vẽ đường cong đa lớp **ROC-AUC / PR-AUC** (`fig11_roc_pr_curves.png`), Ma trận nhầm lẫn tối ưu (`fig12_tuned_cm.png`) và đóng gói `saved_models/best_model.joblib`.
+  - [x] Phối hợp rà soát nội dung lý thuyết thuật toán, phân tích kết quả thực nghiệm và kiểm lỗi định dạng Báo cáo cuối kỳ.
+
+### 5. Đào Trọng Công (MSSV: 20235665) — Nhánh `Cong`
+* **Nhiệm vụ:**
+  - [x] Giai đoạn 1: Xây dựng giao diện Streamlit + Plotly xem sóng ECG tương tác, chọn bản ghi MIT-BIH và đối chiếu nhãn bác sĩ `.atr` (`app/main.py`).
+  - [ ] Giai đoạn 2: Tích hợp trọn vẹn `denoising.py` $\rightarrow$ `extraction.py` $\rightarrow$ `feature_pipeline.joblib` $\rightarrow$ `best_model.joblib`, hỗ trợ upload `.csv` + tự động dò đỉnh R (`find_peaks`), thống kê BPM và bật **Hộp Cảnh báo Đỏ khẩn cấp** khi phát hiện nhịp `V` hoặc `S`.
+  - [ ] Chụp 2 ảnh màn hình giao diện (`results/ui_normal_demo.png`, `results/ui_alert_demo.png`) để chèn vào Chương 6 Báo cáo cuối kỳ và cập nhật `README.md`.
 
 ---
 
-### 👤 2. Trương Thế Thành (MSSV: 20235835) — Nhánh `Thanh`
-* **Đầu vào:** `data/processed/train_test_features.npz`, `src/models/train_baseline.py` và kết quả thực nghiệm của các thành viên.
-* **Nhiệm vụ cần hoàn thành:**
-  - [x] Tạo script `src/models/tune_and_evaluate.py` chạy **Hyperparameter Tuning** với `StratifiedKFold (k=5)` (`GridSearchCV` / `RandomizedSearchCV`) tối ưu theo `f1_macro` cho cả 4 mô hình (`k-NN`, `SVM`, `Random Forest`, `XGBoost`).
-  - [x] Xuất bảng so sánh `Baseline vs. Tuned` tại `results/tuning_comparison.csv`, cập nhật mô hình tốt nhất vào `saved_models/best_model.joblib`.
-  - [x] Vẽ đường cong đánh giá đa lớp **Multi-class ROC-AUC & Precision-Recall Curve (PR-AUC)** lưu tại `results/fig11_roc_pr_curves.png` và Confusion Matrix tối ưu tại `results/fig12_tuned_cm.png`.
-  - [ ] Review code, merge các nhánh (`Vinh`, `Cong`, `Tuan`) vào `main` và kiểm tra tính đầy đủ của mã nguồn + thư mục `results/` trên GitHub.
-  - [ ] Biên soạn và xuất bản **Báo cáo cuối kỳ `Group27_Baocao.pdf`** (từ `Báo cáo final.tex`, chuẩn 20–23 trang, tối đa 25 trang, có link mã nguồn & kết quả thực nghiệm).
+## 5. Quy trình làm việc trên GitHub (Cho cả 5 thành viên)
 
----
-
-### 👤 3. Đào Trọng Công (MSSV: 20235665) — Nhánh `Cong`
-* **Đầu vào (có sẵn để làm ngay):** `src/preprocessing/denoising.py`, `src/features/extraction.py`, `saved_models/feature_pipeline.joblib`, `saved_models/best_model.joblib` và dữ liệu mẫu trong `data/raw/`.
-* **Nhiệm vụ cần hoàn thành:**
-  - [ ] Hoàn thiện giao diện Web **Streamlit** tại `app/main.py` với đầy đủ các chức năng:
-    - [ ] **Chế độ 1:** Chọn trực tiếp bản ghi MIT-BIH (chọn khoảng thời gian bất kỳ, ví dụ `0s – 15s`), hiển thị sóng và đối chiếu **Dự đoán của AI vs. Nhãn thật bác sĩ (`.atr`)**.
-    - [ ] **Chế độ 2:** Upload file `.csv` tín hiệu ECG mới, tự động lọc nhiễu Bandpass (`0.5–45 Hz`) và tự động dò đỉnh R (`scipy.signal.find_peaks`) khi không có file `.atr`.
-    - [ ] Vẽ đồ thị sóng ECG tương tác bằng **Plotly** (zoom/pan, bật/tắt sóng thô vs. sóng sạch), đánh dấu chấm màu trên từng đỉnh R theo nhãn (`N`: xanh lá, `S`: cam, `V`: đỏ, `F`: tím, `Q`: xám) kèm độ tự tin `%`.
-    - [ ] Hiển thị Dashboard thống kê: Nhịp tim trung bình (**BPM**), biểu đồ tỷ lệ `%` 5 lớp, bảng chi tiết các nhịp bất thường theo giây.
-    - [ ] **Hệ thống Cảnh báo Y tế:** Bật **Hộp Cảnh báo Đỏ khẩn cấp** khi phát hiện nhịp ngoại tâm thu thất (`V`) hoặc tỷ lệ nhịp trên thất (`S`) vượt ngưỡng an toàn.
-  - [ ] Chụp 2–3 ảnh màn hình giao diện sắc nét (`results/ui_normal_demo.png`, `results/ui_alert_demo.png`), viết 0.5 trang mô tả luồng hoạt động giao diện gửi lên nhóm chung.
-  - [ ] Cập nhật hoàn chỉnh `README.md` trên trang chủ GitHub (bảng kết quả cuối cùng, ảnh demo giao diện, hướng dẫn chạy ứng dụng).
-
----
-
-### 👤 4. Nguyễn Phạm Anh Tuấn (MSSV: 20235863) — Nhánh `Tuan`
-* **Đầu vào (có sẵn để làm ngay):** `overview.md`, `Báo cáo lần 1.tex`, và 8 biểu đồ nền `results/fig1..fig8.png` (có thể dựng trước 11–12 slide đầu ngay từ hôm nay, sau đó lắp thêm ảnh mới từ nhóm).
-* **Nhiệm vụ cần hoàn thành:**
-  - [ ] Thiết kế trọn bộ Slide bảo vệ **`Group27_Slide.pdf`** (định dạng PDF, **tối đa 15 slide**, trình bày trong **10 phút**, ưu tiên sơ đồ, bảng số liệu và hình ảnh, hạn chế chữ dài).
-  - [ ] Đảm bảo bố cục đầy đủ các nội dung cốt lõi (gợi ý 15 slide):
-    1. Trang bìa (Tên đề tài, 4 thành viên Nhóm 27, Link GitHub).
-    2. Đặt vấn đề, Mục tiêu & 5 nhóm rối loạn nhịp chuẩn AAMI (`N, S, V, F, Q`).
-    3. Bộ dữ liệu MIT-BIH (44 bản ghi, 100.694 nhịp) & Thách thức kỹ thuật.
-    4. Kiến trúc tổng thể hệ thống End-to-End (Sơ đồ khối 5 giai đoạn).
-    5. Tiền xử lý tín hiệu: Lọc nhiễu Bandpass `0.5–45 Hz` & Cắt nhịp 250 mẫu (`fig2`, `fig3`).
-    6. Trích xuất 59 đặc trưng đa miền (R-R, Hình thái QRS/T, Wavelet `db4`).
-    7. Giảm chiều PCA (`59 → 26`, giữ `98.06%`) & Cân bằng Hybrid SMOTE (`fig5`, `fig6`).
-    8. Thiết lập thực nghiệm 4 mô hình (`k-NN`, `SVM`, `Random Forest`, `XGBoost`) & Metrics.
-    9. Kết quả thực nghiệm & Tuning siêu tham số (Bảng so sánh Accuracy, Macro F1, Tốc độ).
-    10. Phân tích Ma trận nhầm lẫn (`fig7` / `fig12`) & Đường cong ROC-AUC / PR-AUC (`fig11`).
-    11. Nghiên cứu đối chứng 1: Hiệu quả PCA & Xử lý mất cân bằng lớp (`fig9`).
-    12. Nghiên cứu đối chứng 2: Độ quan trọng đặc trưng (`fig10` – Feature Importance).
-    13. Demo Sản phẩm: Giao diện Web Streamlit & Cảnh báo bất thường (`ui_normal_demo`, `ui_alert_demo`).
-    14. Kết luận, Hạn chế & Hướng phát triển.
-    15. Lời cảm ơn, Link/QR GitHub Mã nguồn & Q&A.
-  - [ ] Soạn kèm **Kịch bản phân bổ thời gian thuyết trình 10 phút** (~40 giây/slide) cho 4 thành viên và gửi lên nhóm chung.
-
----
-
-## 5. Quy trình làm việc trên GitHub (Bắt buộc cho cả 4 thành viên)
-
-> ⚠️ **Lưu ý:** Tuyệt đối **không push trực tiếp lên nhánh `main`**. Mọi thành viên làm việc trên nhánh riêng của mình rồi tạo Pull Request để review và merge.
+> **Lưu ý:** Không push trực tiếp lên nhánh `main`. Các thành viên làm việc trên nhánh cá nhân (`Thanh`, `Vinh`, `Tuan`, `Trong`, `Cong`) rồi tạo Pull Request để review và merge về `main`.
 
 ```powershell
 # 1. Cập nhật code mới nhất từ nhánh main
 git checkout main
 git pull origin main
 
-# 2. Chuyển sang nhánh cá nhân (thay <TenNhanh> bằng Vinh, Thanh, Cong, hoặc Tuan)
+# 2. Chuyển sang nhánh cá nhân
 git checkout -b <TenNhanh>   # Nếu nhánh chưa tồn tại trên máy
 # hoặc: git checkout <TenNhanh>
 
-# 3. Sau khi code xong & kiểm tra chạy không lỗi, đẩy code và kết quả (results/) lên GitHub
+# 3. Đẩy code và kết quả (results/) lên GitHub
 git add .
 git commit -m "feat(<module>): mo ta ngan gon nhung gi da lam"
 git push -u origin <TenNhanh>
